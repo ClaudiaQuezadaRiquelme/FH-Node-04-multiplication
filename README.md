@@ -1,0 +1,1 @@
+Esta es una app de consola que se ejecuta con NodeJS. Su función es una simple multiplicación, pero sirve al objetivo de mostrar el uso práctico de NodeJS, uso de Yargs y la aplicación de arquitectura limpia.
