@@ -20,4 +20,12 @@ export const yarg = yargs( hideBin(process.argv) )
         default: false,
         describe: 'Show multiplication table'
     })
+    .check((argv, options) => {
+        // console.log('check argv:',argv);
+        // console.log('check options:',options);
+
+        if ( argv.b < 1 ) throw 'Error: base must be grater than 0';
+        
+        return true;
+    })
     .parseSync();
