@@ -2,18 +2,16 @@ import fs  from 'fs';
 import { yarg } from "./config/plugins/args.plugin";
 
 // si show es falso, no se muestra la tabla en consola. Por defecto es false.
-// base es base
+// base es base de la tabla de multiplicar
 // limit es el rango en que se va a multiplicar. Por defecto es 10 pero podría ser 1000
 
-const show = yarg.s;
+const {b:base, l:limit, s:showTable} = yarg;
 
-if (show) {
+if (showTable) {
   console.log(yarg);
 }
 let result = 0;
 let counter = 1;
-const base = yarg.b;
-const limit = yarg.l;
 
 const headerMssge: string = `
 ============================
@@ -31,7 +29,7 @@ function guardarLineas(file: string, contenido: string[]):void {
 function createMssge(): void {
   for(counter; counter <= limit; counter++) {
     result = counter * base;
-    if (show) {
+    if (showTable) {
       console.log(`${base} x ${counter} = ${result}`);
     }
     lineasMssge.push(`${base} x ${counter} = ${result}`);
@@ -41,7 +39,7 @@ function createMssge(): void {
 
 
 lineasMssge.push(headerMssge);
-if (show) {
+if (showTable) {
   console.log(headerMssge);
 }
 createMssge();
