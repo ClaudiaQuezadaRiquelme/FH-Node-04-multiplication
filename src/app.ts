@@ -1,29 +1,34 @@
-import { writeFile } from 'node:fs/promises';
+import fs  from 'fs';
 
 
 let result = 0;
 let counter = 1;
-const tabla = 5;
-const lineas: string[] = [];
+const base = 5;
+const headerMssge: string = `
+============================
+        Tabla del ${base}
+============================
+`;
+const lineasMssge: string[] = [];
 
-async function guardarLineas(ruta: string, contenido: string[]): Promise<void> {
-  await writeFile(ruta, contenido.join('\n') + '\n', 'utf8');
+function guardarLineas(file: string, contenido: string[]):void {
+  const outputPath = 'outputs';
+  fs.mkdirSync(outputPath, { recursive: true });
+  fs.writeFileSync(`${outputPath}/tabla-${file}.txt`, contenido.join('\n') + '\n', 'utf8');
 }
 
-console.log('============================');
-console.log(`        Tabla del ${tabla}`);
-console.log('============================');
-lineas.push('============================');
-lineas.push(`        Tabla del ${tabla}`);
-lineas.push('============================');
-for(counter; counter <= 10; counter++) {
-    result = counter * tabla;
-    console.log(`${tabla} x ${counter} = ${result}`);
-    lineas.push(`${tabla} x ${counter} = ${result}`);
+function createMssge(): void {
+  for(counter; counter <= 10; counter++) {
+    result = counter * base;
+    console.log(`${base} x ${counter} = ${result}`);
+    lineasMssge.push(`${base} x ${counter} = ${result}`);
+  }
 }
 
 
 
-
-guardarLineas('salida.txt', lineas);
+lineasMssge.push(headerMssge);
+console.log(headerMssge);
+createMssge();
+guardarLineas(''+(base), lineasMssge);
 
