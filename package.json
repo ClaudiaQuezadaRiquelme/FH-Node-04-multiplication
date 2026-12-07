@@ -14,9 +14,13 @@
   "description": "",
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "@types/yargs": "^17.0.35",
     "nodemon": "^3.1.14",
     "rimraf": "^6.1.4",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "yargs": "^17.7.2"
   }
 }
