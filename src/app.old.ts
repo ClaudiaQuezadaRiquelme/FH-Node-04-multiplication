@@ -10,15 +10,15 @@ const {b:base, l:limit, s:showTable} = yarg;
 if (showTable) {
   console.log(yarg);
 }
-let result = 0;
-let counter = 1;
+// let result = 0;
+// let counter = 1;
 
 const headerMssge: string = `
 ============================
         Tabla del ${base}
 ============================
 `;
-const lineasMssge: string[] = [];
+// const lineasMssge: string[] = [];
 
 function guardarLineas(file: string, contenido: string[]):void {
   const outputPath = 'outputs';
@@ -26,15 +26,15 @@ function guardarLineas(file: string, contenido: string[]):void {
   fs.writeFileSync(`${outputPath}/tabla-${file}.txt`, contenido.join('\n') + '\n', 'utf8');
 }
 
-function createMssge(): void {
-  for(counter; counter <= limit; counter++) {
-    result = counter * base;
-    if (showTable) {
-      console.log(`${base} x ${counter} = ${result}`);
-    }
-    lineasMssge.push(`${base} x ${counter} = ${result}`);
-  }
-}
+// function createMssge(): void {
+//   for(counter; counter <= limit; counter++) {
+//     result = counter * base;
+//     if (showTable) {
+//       console.log(`${base} x ${counter} = ${result}`);
+//     }
+//     lineasMssge.push(`${base} x ${counter} = ${result}`);
+//   }
+// }
 
 
 
