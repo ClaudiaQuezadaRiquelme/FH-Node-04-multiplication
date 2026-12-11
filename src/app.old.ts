@@ -1,6 +1,8 @@
 import fs  from 'fs';
 import { yarg } from "./config/plugins/args.plugin";
 
+// Esta app contiene toda la funcionalidad de multiplicación sin aplicar arquitectura limpia y sin los parámetros --name ni --destination. Fue el primer paso para probar la app.
+
 // si show es falso, no se muestra la tabla en consola. Por defecto es false.
 // base es base de la tabla de multiplicar
 // limit es el rango en que se va a multiplicar. Por defecto es 10 pero podría ser 1000
