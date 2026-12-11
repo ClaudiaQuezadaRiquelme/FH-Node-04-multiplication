@@ -9,6 +9,7 @@ export interface CreateTableOptions {
 }
 
 export class CreateTable implements CreateTableUseCase {
+
     constructor(
         //  DI - Dependency Injection
     ) {}
@@ -18,13 +19,22 @@ export class CreateTable implements CreateTableUseCase {
         return this.createMssge({ base, limit, showTable });
     }
 
-    createMssge({ base, limit, showTable }: CreateTableOptions): string[] {
+    headerMssge(base: string): string {
+        return `
+============================
+        Tabla del ${base}
+============================
+    `};
+
+    private createMssge({ base, limit, showTable }: CreateTableOptions): string[] {
             let result = 0;
             let counter = 1;
             const lineasMssge: string[] = [];
 
             if (!limit) limit = 10;
             if (!base) return lineasMssge;
+
+            lineasMssge.push(this.headerMssge(''+base));
 
             for(counter; counter <= limit; counter++) {
                 result = counter * base;
