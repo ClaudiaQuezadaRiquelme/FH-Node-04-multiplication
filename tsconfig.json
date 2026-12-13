@@ -1,6 +1,6 @@
 {
   // Visit https://aka.ms/tsconfig to read more about this file
-  "exclude": ["node_modules"],
+  "exclude": ["node_modules", "dist", "src/**/*.test.ts", "src/**/*.spect.ts"],
   "include": ["src/**/*"],
   "compilerOptions": {
     // File Layout

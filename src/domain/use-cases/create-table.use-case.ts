@@ -5,7 +5,7 @@ export interface CreateTableUseCase {
 export interface CreateTableOptions {
     base: number;
     limit?: number;
-    showTable: boolean;
+    showTable?: boolean;
 }
 
 export class CreateTable implements CreateTableUseCase {
