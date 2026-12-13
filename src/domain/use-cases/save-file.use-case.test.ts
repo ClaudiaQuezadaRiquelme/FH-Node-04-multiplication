@@ -7,11 +7,15 @@ describe('SaveFileUseCase', () => {
     beforeEach( () => { // evitar falso positivo en caso de existir outputs
         if(fs.existsSync('outputs/'))
         fs.rmSync('outputs', { recursive: true });
+        if(fs.existsSync('output-new/'))
+        fs.rmSync('output-new', { recursive: true });
     });
 
     afterEach( () => { // evitar falso positivo en caso de existir outputs
         if(fs.existsSync('outputs/'))
         fs.rmSync('outputs', { recursive: true });
+        if(fs.existsSync('output-new/'))
+        fs.rmSync('output-new', { recursive: true });
     });
 
     test('should save file with default values', () => {
