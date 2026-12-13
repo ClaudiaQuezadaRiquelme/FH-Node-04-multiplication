@@ -48,4 +48,24 @@ describe('SaveFileUseCase', () => {
         expect(fileExist).toBeTruthy();
         expect(fileContent).toContain(fileOptions.fileContent[0]);
     });
+
+    test('should return false if directory could not be created', () => {
+        const saveFile = new SaveFile();
+        const mkdirSpy = jest.spyOn(fs, 'mkdirSync').mockImplementation( () => { throw new Error('Custom error message from testing mkdirSync') }); // simular error en creación de archivo
+        const result = saveFile.execute({ fileContent: ['test content'] });
+
+        expect(result).toBeFalsy();
+
+        mkdirSpy.mockRestore(); // limpiar mockImplementation para que el siguiente test pueda usarlo
+    });
+
+    test('should return false if file could not be saved', () => {
+        const saveFile = new SaveFile();
+        const writeFileSpy = jest.spyOn(fs, 'writeFileSync').mockImplementation( () => { throw new Error('Custom error message from testing writeFileSync') }); // simular error en creación de archivo
+        const result = saveFile.execute({ fileContent: ['test content'] });
+
+        expect(result).toBeFalsy();
+
+        writeFileSpy.mockRestore(); // limpiar mockImplementation para que el siguiente test pueda usarlo
+    });
 });
