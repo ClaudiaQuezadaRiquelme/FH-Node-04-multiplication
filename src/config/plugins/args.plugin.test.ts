@@ -2,7 +2,7 @@ import { describe, test, expect, jest, beforeEach } from '@jest/globals';
 
 const runCommand = async( args: string[] ) => {
     process.argv = [ ...process.argv, ...args ];
-    const { yarg } = await import('../plugins/args.plugin');
+    const { yarg } = await import('./args.plugin.ts');
     return yarg;
 }
 
